@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J.A.R.V.I.S</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 35%,#063c55,#031322 65%,#020912);color:#8deaff;font-family:Arial,sans-serif;text-align:center;padding:24px 16px}
+h1{letter-spacing:12px;font-size:clamp(30px,8vw,48px);margin:10px 0 4px;text-shadow:0 0 18px #18cfff}
+.sub{letter-spacing:3px;font-size:12px;color:#a2cbd8}
+.orb{width:min(68vw,290px);height:min(68vw,290px);border:2px solid #20cfff;border-radius:50%;margin:45px auto 30px;display:grid;place-items:center;box-shadow:0 0 24px #00bfff,inset 0 0 35px #006d91;position:relative}
+.orb:before{content:"";position:absolute;inset:-16px;border:1px dashed #1686a5;border-radius:50%}
+.orb span{font-size:70px;text-shadow:0 0 20px #00d9ff}
+.status{font-weight:bold;letter-spacing:3px;margin:18px 0}
+.panel{max-width:560px;margin:25px auto;padding:24px 18px;border:1px solid #168db2;border-radius:24px;background:#031827}
+.response{min-height:75px;text-align:left;color:#e3f8ff;font-size:19px;line-height:1.6;margin:14px 0 22px}
+.controls{display:flex;gap:10px}
+input{min-width:0;flex:1;background:#04111d;border:1px solid #168db2;border-radius:14px;padding:17px;color:white;font-size:16px}
+button{border:1px solid #31cfff;background:#087da3;color:white;border-radius:14px;padding:15px 20px;font-weight:bold;font-size:16px}
+.mic{width:100%;margin-top:14px;background:#087da3;padding:20px}
+.note{max-width:560px;margin:25px auto;color:#9ab9c7;line-height:1.6;font-size:13px}
+</style>
+</head>
+<body>
+<h1>J.A.R.V.I.S</h1>
+<div class="sub">JUST A RATHER VERY INTELLIGENT SYSTEM</div>
+<div class="orb"><span>J</span></div>
+<div class="status" id="status">READY</div>
+<section class="panel">
+<div style="text-align:left;letter-spacing:2px;font-weight:bold">JARVIS RESPONSE</div>
+<div class="response" id="response">নমস্কার Sir! আমি JARVIS। নিচে লিখে কমান্ড দিন অথবা মাইক্রোফোনে বলুন।</div>
+<div class="controls">
+<input id="cmd" placeholder="এখানে লিখুন..." autocomplete="off">
+<button onclick="sendCommand()">SEND</button>
+</div>
+<button class="mic" onclick="listen()">🎙 TAP TO SPEAK</button>
+</section>
+<div class="note">এটি একটি প্রাথমিক অফলাইন ডেমো। সাধারণ কমান্ড ও ফোনের Text-to-Speech ব্যবহার করে। পূর্ণ AI কথোপকথনের জন্য পরে নিরাপদ AI সংযোগ যোগ করতে হবে।</div>
+<script>
+const response=document.getElementById('response'), statusEl=document.getElementById('status');
+function say(t){response.textContent=t; if('speechSynthesis' in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='bn-IN';speechSynthesis.speak(u)}}
+function run(t){
+ const q=t.trim().toLowerCase(); let a='';
+ if(!q){say('Sir, কোনো কমান্ড শুনতে বা লিখতে পাইনি।');return}
+ if(q.includes('হ্যালো')||q.includes('হাই')||q.includes('hello')) a='নমস্কার Sir! আপনাকে কীভাবে সাহায্য করতে পারি?';
+ else if(q.includes('তোমার নাম')||q.includes('নাম কি')) a='আমার নাম JARVIS, Sir।';
+ else if(q.includes('সময়')||q.includes('কটা বাজে')) a='এখন সময় '+new Date().toLocaleTimeString('bn-IN',{hour:'numeric',minute:'2-digit'})+'।';
+ else if(q.includes('তারিখ')||q.includes('আজ কত')) a='আজ '+new Date().toLocaleDateString('bn-IN',{dateStyle:'full'})+'।';
+ else if(q.includes('ধন্যবাদ')) a='আপনাকে স্বাগতম, Sir।';
+ else if(q.includes('ইউটিউব')||q.includes('youtube')){a='YouTube খুলছি, Sir।';say(a);setTimeout(()=>location.href='https://www.youtube.com',700);return}
+ else if(q.includes('গুগল')||q.includes('google')){a='Google খুলছি, Sir।';say(a);setTimeout(()=>location.href='https://www.google.com',700);return}
+ else a='Sir, এই কমান্ডটি আমার ডেমোতে এখনো যোগ করা হয়নি। আমি এখনো পূর্ণ AI নই।';
+ say(a);
+}
+function sendCommand(){let el=document.getElementById('cmd');run(el.value);el.value=''}
+document.getElementById('cmd').addEventListener('keydown',e=>{if(e.key==='Enter')sendCommand()});
+function listen(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){statusEl.textContent='VOICE RECOGNITION NOT SUPPORTED';say('Sir, এই Chrome পরিবেশে Voice Recognition পাওয়া যাচ্ছে না। HTTPS ওয়েবসাইটে চালিয়েও ডিভাইসের সমর্থন প্রয়োজন। আপাতত লিখে কমান্ড দিন।');return}
+ try{
+  const r=new SR();r.lang='bn-IN';r.interimResults=false;r.maxAlternatives=1;
+  r.onstart=()=>statusEl.textContent='LISTENING...';
+  r.onresult=e=>{const t=e.results[0][0].transcript;document.getElementById('cmd').value=t;statusEl.textContent='COMMAND RECEIVED';run(t)};
+  r.onerror=e=>{statusEl.textContent='MICROPHONE ERROR';say('মাইক্রোফোন ব্যবহার করা যায়নি। অনুমতি, ইন্টারনেট এবং Chrome সেটিং পরীক্ষা করুন।')};
+  r.onend=()=>{if(statusEl.textContent==='LISTENING...')statusEl.textContent='READY'};
+  r.start();
+ }catch(e){statusEl.textContent='MICROPHONE UNAVAILABLE';say('Sir, মাইক্রোফোন চালু করা যায়নি।')}
+}
+</script>
+</body>
+</html>
