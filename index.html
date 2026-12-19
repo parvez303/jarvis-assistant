@@ -39,18 +39,55 @@ button{border:1px solid #31cfff;background:#087da3;color:white;border-radius:14p
 <script>
 const response=document.getElementById('response'), statusEl=document.getElementById('status');
 function say(t){response.textContent=t; if('speechSynthesis' in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='bn-IN';speechSynthesis.speak(u)}}
-function run(t){
- const q=t.trim().toLowerCase(); let a='';
- if(!q){say('Sir, কোনো কমান্ড শুনতে বা লিখতে পাইনি।');return}
- if(q.includes('হ্যালো')||q.includes('হাই')||q.includes('hello')) a='নমস্কার Sir! আপনাকে কীভাবে সাহায্য করতে পারি?';
- else if(q.includes('তোমার নাম')||q.includes('নাম কি')) a='আমার নাম JARVIS, Sir।';
- else if(q.includes('সময়')||q.includes('কটা বাজে')) a='এখন সময় '+new Date().toLocaleTimeString('bn-IN',{hour:'numeric',minute:'2-digit'})+'।';
- else if(q.includes('তারিখ')||q.includes('আজ কত')) a='আজ '+new Date().toLocaleDateString('bn-IN',{dateStyle:'full'})+'।';
- else if(q.includes('ধন্যবাদ')) a='আপনাকে স্বাগতম, Sir।';
- else if(q.includes('ইউটিউব')||q.includes('youtube')){a='YouTube খুলছি, Sir।';say(a);setTimeout(()=>location.href='https://www.youtube.com',700);return}
- else if(q.includes('গুগল')||q.includes('google')){a='Google খুলছি, Sir।';say(a);setTimeout(()=>location.href='https://www.google.com',700);return}
- else a='Sir, এই কমান্ডটি আমার ডেমোতে এখনো যোগ করা হয়নি। আমি এখনো পূর্ণ AI নই।';
- say(a);
+
+function run(t) {
+  const q = t.trim().toLowerCase();
+  let a = '';
+
+  if (!q) {
+    say('Sir, কোনো কমান্ড বুঝতে পারিনি।');
+    return;
+  }
+
+  if (q.includes('হ্যালো') || q.includes('hello')) {
+    a = 'নমস্কার Sir! আমি JARVIS। কীভাবে সাহায্য করতে পারি?';
+  }
+  else if (q.includes('তোমার নাম') || q.includes('নাম কি')) {
+    a = 'Sir, আমার নাম JARVIS।';
+  }
+  else if (q.includes('সময়') || q.includes('কটা বাজে')) {
+    a = 'এখন সময় ' +
+      new Date().toLocaleTimeString('bn-IN');
+  }
+  else if (q.includes('তারিখ') || q.includes('আজ কত')) {
+    a = 'আজকের তারিখ ' +
+      new Date().toLocaleDateString('bn-IN');
+  }
+  else if (q.includes('ইউটিউব')) {
+    say('YouTube খুলছি Sir।');
+    location.href = 'https://www.youtube.com';
+    return;
+  }
+  else if (q.includes('গুগল')) {
+    say('Google খুলছি Sir।');
+    location.href = 'https://www.google.com';
+    return;
+  }
+  else if (q.includes('ক্যালকুলেটর')) {
+    say('ক্যালকুলেটর খুলছি Sir।');
+    location.href = 'https://www.google.com/search?q=calculator';
+    return;
+  }
+  else if (q.includes('সাহায্য') || q.includes('help')) {
+    a = 'Sir, আমাকে হ্যালো, সময়, তারিখ, ইউটিউব, গুগল অথবা ক্যালকুলেটর বলতে পারেন।';
+  }
+  else {
+    a = 'Sir, এই কমান্ডটি এখনও আমার জানা নেই।';
+  }
+
+  say(a);
+}
+
 }
 function sendCommand(){let el=document.getElementById('cmd');run(el.value);el.value=''}
 document.getElementById('cmd').addEventListener('keydown',e=>{if(e.key==='Enter')sendCommand()});
