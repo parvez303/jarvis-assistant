@@ -1,74 +1,381 @@
-function say(t) {
-  response.textContent = t;
 
-  if (!('speechSynthesis' in window)) {
-    statusEl.textContent = 'VOICE NOT SUPPORTED';
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS AI Assistant</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle, #10334a, #020711 75%);
+  color: #00eaff;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.app {
+  width: 100%;
+  max-width: 450px;
+  background: rgba(0,15,30,.95);
+  border: 1px solid #00eaff;
+  border-radius: 22px;
+  padding: 25px 18px;
+  text-align: center;
+  box-shadow: 0 0 25px #007c91;
+}
+
+h1 {
+  letter-spacing: 7px;
+  text-shadow: 0 0 15px #00eaff;
+}
+
+.core {
+  width: 145px;
+  height: 145px;
+  border: 3px solid #00eaff;
+  border-radius: 50%;
+  margin: 25px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 55px;
+  box-shadow: 0 0 25px #00eaff;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 45px #00eaff;
+  }
+}
+
+#status {
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin: 15px;
+}
+
+#response {
+  min-height: 55px;
+  color: white;
+  line-height: 1.7;
+  margin: 20px 0;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #00eaff;
+  border-radius: 10px;
+  background: #061725;
+  color: white;
+  font-size: 16px;
+  outline: none;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #00d5f5;
+  color: #00131d;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+#history {
+  text-align: left;
+  color: #b5eaf2;
+  font-size: 13px;
+  margin-top: 20px;
+  max-height: 130px;
+  overflow-y: auto;
+}
+
+.help {
+  font-size: 12px;
+  color: #8db9c5;
+  line-height: 1.8;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<h1>JARVIS</h1>
+
+<div class="core">◉</div>
+
+<div id="status">SYSTEM READY</div>
+
+<div id="response">
+নমস্কার Sir! আমি JARVIS। আপনার নির্দেশের অপেক্ষায় আছি।
+</div>
+
+<input
+id="cmd"
+type="text"
+placeholder="বাংলায় কমান্ড লিখুন..."
+autocomplete="off"
+>
+
+<button id="sendBtn">SEND COMMAND</button>
+
+<button id="micBtn">🎤 START LISTENING</button>
+
+<button id="voiceBtn">🔊 TEST VOICE</button>
+
+<div id="history">
+<strong>COMMAND HISTORY</strong>
+</div>
+
+<div class="help">
+বলুন: হ্যালো, সময়, তারিখ, গুগল, ইউটিউব, সাহায্য।
+</div>
+
+</div>
+
+<script>
+
+const statusEl = document.getElementById("status");
+const response = document.getElementById("response");
+const input = document.getElementById("cmd");
+const historyBox = document.getElementById("history");
+
+function addHistory(command) {
+  const item = document.createElement("p");
+  item.textContent = "➤ " + command;
+  historyBox.appendChild(item);
+}
+
+function say(message) {
+
+  response.textContent = message;
+
+  if (!("speechSynthesis" in window)) {
+    statusEl.textContent = "VOICE NOT SUPPORTED";
     return;
   }
 
   window.speechSynthesis.cancel();
 
-  const u = new SpeechSynthesisUtterance(t);
-  u.lang = 'bn-IN';
-  u.rate = 0.9;
-  u.pitch = 1;
-  u.volume = 1;
+  const speech = new SpeechSynthesisUtterance(message);
 
-  u.onstart = () => {
-    statusEl.textContent = 'SPEAKING...';
+  speech.lang = "bn-IN";
+  speech.rate = 0.9;
+  speech.pitch = 1;
+  speech.volume = 1;
+
+  speech.onstart = function() {
+    statusEl.textContent = "SPEAKING...";
   };
 
-  u.onend = () => {
-    statusEl.textContent = 'READY';
+  speech.onend = function() {
+    statusEl.textContent = "SYSTEM READY";
   };
 
-  u.onerror = (e) => {
-    statusEl.textContent = 'VOICE ERROR: ' + e.error;
+  speech.onerror = function() {
+    statusEl.textContent = "VOICE ERROR";
   };
 
-  window.speechSynthesis.speak(u);
+  window.speechSynthesis.speak(speech);
 }
 
-function run(t) {
-  const q = t.trim().toLowerCase();
-  let a = '';
+function run(command) {
 
-  if (q.includes('হ্যালো') || q.includes('hello')) {
-    a = 'নমস্কার Sir! আমি JARVIS। কীভাবে সাহায্য করতে পারি?';
-  } else if (q.includes('তোমার নাম') || q.includes('নাম কি')) {
-    a = 'Sir, আমার নাম JARVIS।';
-  } else if (q.includes('সময়') || q.includes('কটা বাজে')) {
-    a = 'এখন সময় ' + new Date().toLocaleTimeString('bn-IN');
-  } else if (q.includes('তারিখ') || q.includes('আজ কত')) {
-    a = 'আজকের তারিখ ' + new Date().toLocaleDateString('bn-IN');
-  } else if (q.includes('ইউটিউব')) {
-    say('YouTube খুলছি Sir।');
-    location.href = 'https://www.youtube.com';
-    return;
-  } else if (q.includes('গুগল')) {
-    say('Google খুলছি Sir।');
-    location.href = 'https://www.google.com';
-    return;
-  } else if (q.includes('ক্যালকুলেটর')) {
-    say('ক্যালকুলেটর খুলছি Sir।');
-    location.href = 'https://www.google.com/search?q=calculator';
-    return;
-  } else if (q.includes('সাহায্য') || q.includes('help')) {
-    a = 'Sir, হ্যালো, সময়, তারিখ, ইউটিউব অথবা গুগল বলতে পারেন।';
-  } else {
-    a = 'Sir, এই কমান্ডটি এখনও আমার জানা নেই।';
+  const q = command.trim().toLowerCase();
+
+  let answer = "";
+
+  addHistory(command);
+
+  if (
+    q.includes("হ্যালো") ||
+    q.includes("hello")
+  ) {
+    answer = "নমস্কার Sir! আমি JARVIS। কীভাবে সাহায্য করতে পারি?";
   }
 
-  say(a);
+  else if (
+    q.includes("তোমার নাম") ||
+    q.includes("নাম কি")
+  ) {
+    answer = "Sir, আমার নাম JARVIS।";
+  }
+
+  else if (
+    q.includes("সময়") ||
+    q.includes("কটা বাজে")
+  ) {
+    answer = "এখন সময় " +
+      new Date().toLocaleTimeString("bn-IN");
+  }
+
+  else if (
+    q.includes("তারিখ") ||
+    q.includes("আজ কত")
+  ) {
+    answer = "আজকের তারিখ " +
+      new Date().toLocaleDateString("bn-IN");
+  }
+
+  else if (
+    q.includes("ইউটিউব") ||
+    q.includes("youtube")
+  ) {
+    say("YouTube খুলছি Sir।");
+    window.open("https://www.youtube.com", "_blank");
+    return;
+  }
+
+  else if (
+    q.includes("গুগল") ||
+    q.includes("google")
+  ) {
+    say("Google খুলছি Sir।");
+    window.open("https://www.google.com", "_blank");
+    return;
+  }
+
+  else if (q.includes("ক্যালকুলেটর")) {
+    say("ক্যালকুলেটর খুলছি Sir।");
+    window.open(
+      "https://www.google.com/search?q=calculator",
+      "_blank"
+    );
+    return;
+  }
+
+  else if (
+    q.includes("সাহায্য") ||
+    q.includes("help")
+  ) {
+    answer =
+      "Sir, আপনি হ্যালো, সময়, তারিখ, গুগল অথবা ইউটিউব বলতে পারেন।";
+  }
+
+  else {
+    answer =
+      "দুঃখিত Sir, এই কমান্ডটি এখনও আমার জানা নেই।";
+  }
+
+  say(answer);
 }
 
 function sendCommand() {
-  const el = document.getElementById('cmd');
-  if (!el) return;
 
-  const value = el.value.trim();
-  if (!value) return;
+  const command = input.value.trim();
 
-  run(value);
-  el.value = '';
+  if (!command) {
+    say("Sir, আগে একটি কমান্ড লিখুন।");
+    return;
+  }
+
+  run(command);
+
+  input.value = "";
 }
+
+document
+  .getElementById("sendBtn")
+  .addEventListener("click", sendCommand);
+
+input.addEventListener("keydown", function(event) {
+
+  if (event.key === "Enter") {
+    sendCommand();
+  }
+
+});
+
+document
+  .getElementById("voiceBtn")
+  .addEventListener("click", function() {
+
+    say("নমস্কার Sir! JARVIS ভয়েস সিস্টেম কাজ করছে।");
+
+  });
+
+function listen() {
+
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+
+    say("Sir, আপনার ব্রাউজারে Voice Recognition সাপোর্ট করছে না।");
+
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+
+  recognition.lang = "bn-IN";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  recognition.onstart = function() {
+
+    statusEl.textContent = "LISTENING...";
+
+  };
+
+  recognition.onresult = function(event) {
+
+    const spokenText =
+      event.results[0][0].transcript;
+
+    input.value = spokenText;
+
+    run(spokenText);
+
+  };
+
+  recognition.onerror = function(event) {
+
+    statusEl.textContent =
+      "MIC ERROR: " + event.error;
+
+  };
+
+  recognition.onend = function() {
+
+    if (statusEl.textContent === "LISTENING...") {
+      statusEl.textContent = "SYSTEM READY";
+    }
+
+  };
+
+  recognition.start();
+
+}
+
+document
+  .getElementById("micBtn")
+  .addEventListener("click", listen);
+
+</script>
+
+</body>
+</html>
