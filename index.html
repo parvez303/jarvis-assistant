@@ -39,49 +39,38 @@ button{border:1px solid #31cfff;background:#087da3;color:white;border-radius:14p
 <script>
 const response=document.getElementById('response'), statusEl=document.getElementById('status');
 
+
 function say(t) {
   response.textContent = t;
 
-  if (!('speechSynthesis' in window)) {
+  if (!window.speechSynthesis) {
     statusEl.textContent = 'VOICE NOT SUPPORTED';
     return;
   }
 
-  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t);
 
-  const speakNow = () => {
-    const u = new SpeechSynthesisUtterance(t);
+  u.lang = 'bn-IN';
+  u.rate = 0.85;
+  u.pitch = 1;
+  u.volume = 1;
 
-    u.lang = 'bn-IN';
-    u.rate = 0.9;
-    u.pitch = 1;
-    u.volume = 1;
-
-    const voices = window.speechSynthesis.getVoices();
-
-    const voice =
-      voices.find(v => v.lang.toLowerCase() === 'bn-in') ||
-      voices.find(v => v.lang.toLowerCase().startsWith('bn'));
-
-    if (voice) u.voice = voice;
-
-    u.onstart = () => {
-      statusEl.textContent = 'SPEAKING...';
-    };
-
-    u.onend = () => {
-      statusEl.textContent = 'READY';
-    };
-
-    u.onerror = () => {
-      statusEl.textContent = 'VOICE ERROR';
-    };
-
-    window.speechSynthesis.speak(u);
+  u.onstart = () => {
+    statusEl.textContent = 'SPEAKING...';
   };
 
-  speakNow();
+  u.onend = () => {
+    statusEl.textContent = 'READY';
+  };
+
+  u.onerror = (e) => {
+    statusEl.textContent = 'VOICE ERROR: ' + e.error;
+  };
+
+  window.speechSynthesis.resume();
+  window.speechSynthesis.speak(u);
 }
+
 
 
 function run(t) {
