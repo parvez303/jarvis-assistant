@@ -4,473 +4,355 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JARVIS AI Assistant</title>
+<meta name="theme-color" content="#030914">
+<title>JARVIS V2 - Smart Assistant</title>
 
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;
-  min-height:100vh;
-  background:radial-gradient(circle at top,#102c48,#030914 65%);
-  color:#dffaff;
-  font-family:Arial,sans-serif;
-  display:flex;
-  justify-content:center;
-  padding:18px 12px;
+ margin:0;background:#030914;color:#dffaff;
+ font-family:Arial,sans-serif;min-height:100vh;
 }
-.app{
-  width:100%;
-  max-width:520px;
-  text-align:center;
-}
+.app{max-width:600px;margin:auto;padding:16px}
+header{text-align:center;padding:18px 0}
 h1{
-  color:#00eaff;
-  letter-spacing:5px;
-  text-shadow:0 0 18px #00d9ff;
-  margin:18px 0 5px;
+ color:#00eaff;letter-spacing:5px;
+ text-shadow:0 0 20px #00dfff;margin:8px;
 }
-.subtitle{color:#80b9c8;font-size:12px;letter-spacing:3px}
-.arc{
-  width:170px;height:170px;
-  border:2px solid #00dfff;
-  border-radius:50%;
-  margin:28px auto;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  box-shadow:0 0 20px #00cfff, inset 0 0 20px #00cfff;
-  animation:pulse 2s infinite;
+.sub{font-size:11px;letter-spacing:3px;color:#75aaba}
+.orb{
+ width:125px;height:125px;margin:22px auto;
+ border-radius:50%;display:grid;place-items:center;
+ background:radial-gradient(circle,#00eaff,#075078,#031321);
+ border:3px solid #00dfff;
+ box-shadow:0 0 25px #00dfff;
+ animation:pulse 2s infinite;
 }
-.core{
-  width:105px;height:105px;
-  border-radius:50%;
-  background:radial-gradient(circle,#00eaff,#075078,#031321);
-  box-shadow:0 0 25px #00dfff;
-}
-@keyframes pulse{
-  50%{transform:scale(1.06);box-shadow:0 0 35px #00eaff}
+.orb span{font-size:30px;font-weight:bold;color:white}
+@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 45px #00eaff}}
+.status{
+ text-align:center;color:#00eaff;
+ font-size:12px;letter-spacing:2px;margin:12px;
 }
 .panel{
-  background:#071b2c;
-  border:1px solid #087c9b;
-  border-radius:14px;
-  padding:15px;
-  margin:13px 0;
-  box-shadow:0 0 14px #003b55;
-  text-align:left;
+ background:#071a2b;border:1px solid #075a75;
+ border-radius:14px;padding:14px;margin:12px 0;
 }
-.status{
-  color:#00f0ff;
-  font-size:13px;
-  letter-spacing:2px;
+.chat{
+ height:320px;overflow-y:auto;
+ display:flex;flex-direction:column;gap:12px;
+ padding:5px;
 }
-.response{
-  min-height:55px;
-  line-height:1.6;
-  color:#fff;
-  margin-top:12px;
-  overflow-wrap:anywhere;
+.message{
+ max-width:85%;padding:12px;
+ border-radius:12px;font-size:14px;line-height:1.5;
+ overflow-wrap:anywhere;
 }
+.bot{
+ align-self:flex-start;background:#0b354a;
+ border:1px solid #087b9c;
+}
+.user{
+ align-self:flex-end;background:#07546c;
+ border:1px solid #00cfff;
+}
+.sender{font-size:10px;color:#00eaff;margin-bottom:5px}
+.controls{display:flex;gap:8px;margin-top:10px}
 input{
-  width:100%;
-  padding:15px;
-  border-radius:9px;
-  border:1px solid #00cfff;
-  background:#020d19;
-  color:white;
-  outline:none;
-  font-size:15px;
-}
-.buttons{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-  margin-top:12px;
+ flex:1;min-width:0;background:#020d19;
+ border:1px solid #087b9c;border-radius:9px;
+ padding:13px;color:white;font-size:14px;outline:none;
 }
 button{
-  border:1px solid #00dfff;
-  border-radius:9px;
-  background:#06334a;
-  color:#dffaff;
-  padding:13px 8px;
-  font-size:14px;
-  cursor:pointer;
+ background:#063b52;color:white;
+ border:1px solid #00cfff;border-radius:9px;
+ padding:12px;cursor:pointer;
 }
-button:active{background:#087b9c}
-.ask{background:#075a72}
-.stop{border-color:#ff657b;background:#401c2a}
-h3{font-size:14px;color:#00eaff}
-#historyList{
-  padding-left:20px;
-  font-size:13px;
-  line-height:1.8;
-  overflow-wrap:anywhere;
+.send{background:#087b9c}
+.tools{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:9px;
 }
-.footer{
-  color:#537e91;
-  font-size:11px;
-  margin:20px 0;
-}
+.tools button{font-size:13px}
+.danger{border-color:#ff647b;background:#401c2a}
+.small{font-size:12px;color:#80aebb;line-height:1.8}
+footer{text-align:center;color:#476b7b;font-size:11px;padding:18px}
 </style>
 </head>
 
 <body>
 <div class="app">
 
-<h1>J.A.R.V.I.S</h1>
-<div class="subtitle">PERSONAL AI ASSISTANT</div>
-
-<div class="arc">
-  <div class="core"></div>
-</div>
+<header>
+ <h1>J.A.R.V.I.S</h1>
+ <div class="sub">PERSONAL SMART ASSISTANT V2</div>
+ <div class="orb"><span>J</span></div>
+ <div class="status" id="status">SYSTEM ONLINE</div>
+</header>
 
 <div class="panel">
-  <div class="status" id="status">SYSTEM READY</div>
-  <div class="response" id="response">
-    Hello Sir! আমি JARVIS। আপনার নির্দেশের অপেক্ষায় আছি।
+ <div class="chat" id="chat">
+  <div class="message bot">
+   <div class="sender">JARVIS</div>
+   Hello Sir! আমি JARVIS। আপনার command দিন।
   </div>
+ </div>
+
+ <div class="controls">
+  <input id="messageInput" placeholder="Sir, কিছু লিখুন...">
+  <button class="send" id="sendBtn">SEND</button>
+ </div>
+
+ <div class="controls">
+  <button id="micBtn" style="flex:1">🎤 MIC</button>
+  <button id="voiceBtn" style="flex:1">🔊 VOICE ON</button>
+  <button id="stopBtn" class="danger">STOP</button>
+ </div>
 </div>
 
 <div class="panel">
-  <input id="cmd" type="text"
-    placeholder="এখানে command লিখুন...">
-
-  <div class="buttons">
-    <button id="sendBtn">SEND COMMAND</button>
-    <button id="micBtn">🎤 MIC</button>
-    <button id="voiceBtn">🔊 VOICE ON</button>
-    <button id="stopBtn" class="stop">⏹ STOP</button>
-    <button id="askAiBtn" class="ask" style="grid-column:1/3">
-      ASK AI
-    </button>
-  </div>
+ <h3 style="color:#00eaff;font-size:14px">QUICK COMMANDS</h3>
+ <div class="tools">
+  <button data-command="সময় কত">🕒 Time</button>
+  <button data-command="আজ কত তারিখ">📅 Date</button>
+  <button data-command="Google খোলো">🌐 Google</button>
+  <button data-command="YouTube খোলো">▶ YouTube</button>
+  <button data-command="Calculator খোলো">🧮 Calculator</button>
+  <button data-command="তুমি কে">🤖 About JARVIS</button>
+ </div>
 </div>
 
 <div class="panel">
-  <h3>COMMAND HISTORY</h3>
-  <ol id="historyList"></ol>
+ <h3 style="color:#00eaff;font-size:14px">SYSTEM</h3>
+ <div class="tools">
+  <button id="askAiBtn">ASK CHATGPT</button>
+  <button id="clearBtn" class="danger">CLEAR CHAT</button>
+ </div>
+ <p class="small">
+  Version: 2.0<br>
+  Mode: Local Command Assistant<br>
+  AI Brain: Not Connected
+ </p>
 </div>
 
-<div class="panel">
-  <h3>AVAILABLE COMMANDS</h3>
-  <div style="font-size:13px;line-height:2;color:#a8d8e5">
-    হ্যালো / Hello<br>
-    তোমার নাম কী / Who are you<br>
-    সময় কত / Time<br>
-    আজ কত তারিখ / Date<br>
-    Google খোলো / Open Google<br>
-    YouTube খোলো / Open YouTube<br>
-    Calculator খোলো / Calculator<br>
-    সাহায্য করো / Help<br>
-    ধন্যবাদ / Thank you
-  </div>
-</div>
-
-<div class="footer">JARVIS SYSTEM • ANDROID EDITION</div>
+<footer>JARVIS V2 • MOBILE ASSISTANT</footer>
 </div>
 
 <script>
 "use strict";
 
-const statusEl = document.getElementById("status");
-const responseEl = document.getElementById("response");
-const inputEl = document.getElementById("cmd");
-const historyEl = document.getElementById("historyList");
+const chat = document.getElementById("chat");
+const input = document.getElementById("messageInput");
+const status = document.getElementById("status");
 
+let voiceEnabled = true;
 let recognition = null;
 let listening = false;
-let voiceEnabled = true;
 
-function setStatus(text){
-  statusEl.textContent = text;
+function setStatus(value){
+ status.textContent = value;
 }
 
-function addHistory(command){
-  const li = document.createElement("li");
-  li.textContent = command;
-  historyEl.prepend(li);
+function addMessage(text,type){
+ const box = document.createElement("div");
+ box.className = "message " + type;
 
-  while(historyEl.children.length > 12){
-    historyEl.removeChild(historyEl.lastChild);
-  }
+ const sender = document.createElement("div");
+ sender.className = "sender";
+ sender.textContent = type === "user" ? "SIR" : "JARVIS";
+
+ const content = document.createElement("div");
+ content.textContent = text;
+
+ box.appendChild(sender);
+ box.appendChild(content);
+ chat.appendChild(box);
+ chat.scrollTop = chat.scrollHeight;
 }
 
-function say(text){
-  responseEl.textContent = text;
+function speak(text){
+ if(!voiceEnabled || !("speechSynthesis" in window)) return;
 
-  if(!voiceEnabled){
-    setStatus("READY");
-    return;
-  }
+ window.speechSynthesis.cancel();
 
-  if(!("speechSynthesis" in window)){
-    setStatus("VOICE NOT SUPPORTED");
-    return;
-  }
+ const speech = new SpeechSynthesisUtterance(text);
+ speech.lang = "bn-IN";
+ speech.rate = 0.92;
 
-  window.speechSynthesis.cancel();
+ const voices = speechSynthesis.getVoices();
+ const voice = voices.find(v =>
+  v.lang.toLowerCase().startsWith("bn")
+ );
 
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "bn-IN";
-  utterance.rate = 0.9;
-  utterance.pitch = 1;
-  utterance.volume = 1;
+ if(voice) speech.voice = voice;
 
-  const voices = window.speechSynthesis.getVoices();
-  const bengaliVoice = voices.find(v =>
-    v.lang.toLowerCase().startsWith("bn")
-  );
+ speech.onstart = ()=>setStatus("SPEAKING...");
+ speech.onend = ()=>setStatus("SYSTEM ONLINE");
 
-  if(bengaliVoice){
-    utterance.voice = bengaliVoice;
-  }
-
-  utterance.onstart = () => setStatus("SPEAKING...");
-  utterance.onend = () => setStatus("READY");
-  utterance.onerror = () => setStatus("VOICE ERROR");
-
-  window.speechSynthesis.speak(utterance);
+ speechSynthesis.speak(speech);
 }
 
-function openWebsite(url){
-  window.location.href = url;
+function reply(text){
+ addMessage(text,"bot");
+ speak(text);
 }
 
-function run(command){
-  const original = command.trim();
+function handleCommand(command){
+ const t = command.toLowerCase();
 
-  if(!original){
-    say("Sir, কিছু লিখুন অথবা বলুন।");
-    return;
-  }
+ if(t.includes("হ্যালো") || t.includes("hello")){
+  return "Hello Sir! আপনাকে স্বাগতম। কীভাবে সাহায্য করব?";
+ }
 
-  addHistory(original);
-  const t = original.toLowerCase();
+ if(t.includes("তুমি কে") || t.includes("who are you")){
+  return "Sir, আমি JARVIS V2। আমি একটি browser-based personal assistant।";
+ }
 
-  if(
-    t.includes("hello") ||
-    t.includes("হ্যালো") ||
-    t.includes("নমস্কার")
-  ){
-    say("Hello Sir! আমি JARVIS। কীভাবে সাহায্য করতে পারি?");
-  }
+ if(t.includes("সময়") || t.includes("time")){
+  return "Sir, এখন সময় " +
+   new Date().toLocaleTimeString("bn-IN",{
+    hour:"numeric",minute:"2-digit"
+   });
+ }
 
-  else if(
-    t.includes("তোমার নাম") ||
-    t.includes("who are you") ||
-    t.includes("your name") ||
-    t.includes("নাম কি")
-  ){
-    say("Sir, আমার নাম JARVIS। আমি আপনার personal assistant।");
-  }
+ if(t.includes("তারিখ") || t.includes("date")){
+  return "আজ " +
+   new Date().toLocaleDateString("bn-IN",{
+    weekday:"long",day:"numeric",month:"long",year:"numeric"
+   });
+ }
 
-  else if(
-    t.includes("time") ||
-    t.includes("সময়") ||
-    t.includes("কটা বাজে")
-  ){
-    const now = new Date();
-    say("Sir, এখন সময় " +
-      now.toLocaleTimeString("bn-IN",{
-        hour:"numeric",
-        minute:"2-digit"
-      }));
-  }
+ if(t.includes("google") || t.includes("গুগল")){
+  setTimeout(()=>location.href="https://www.google.com",500);
+  return "Sir, Google খুলছি।";
+ }
 
-  else if(
-    t.includes("date") ||
-    t.includes("তারিখ") ||
-    t.includes("আজ কত")
-  ){
-    const now = new Date();
-    say("আজ " +
-      now.toLocaleDateString("bn-IN",{
-        weekday:"long",
-        day:"numeric",
-        month:"long",
-        year:"numeric"
-      }));
-  }
+ if(t.includes("youtube") || t.includes("ইউটিউব")){
+  setTimeout(()=>location.href="https://www.youtube.com",500);
+  return "Sir, YouTube খুলছি।";
+ }
 
-  else if(
-    t.includes("youtube") ||
-    t.includes("ইউটিউব")
-  ){
-    say("Sir, YouTube খুলছি।");
-    setTimeout(()=>{
-      openWebsite("https://www.youtube.com/");
-    },700);
-  }
+ if(t.includes("calculator") || t.includes("ক্যালকুলেটর")){
+  setTimeout(()=>location.href="https://www.google.com/search?q=calculator",500);
+  return "Sir, Calculator খুলছি।";
+ }
 
-  else if(
-    t.includes("google") ||
-    t.includes("গুগল")
-  ){
-    say("Sir, Google খুলছি।");
-    setTimeout(()=>{
-      openWebsite("https://www.google.com/");
-    },700);
-  }
+ if(t.includes("ধন্যবাদ") || t.includes("thank")){
+  return "আপনাকে স্বাগতম Sir।";
+ }
 
-  else if(
-    t.includes("calculator") ||
-    t.includes("ক্যালকুলেটর")
-  ){
-    say("Sir, Calculator খুলছি।");
-    setTimeout(()=>{
-      openWebsite("https://www.google.com/search?q=calculator");
-    },700);
-  }
+ if(t.includes("help") || t.includes("সাহায্য")){
+  return "Sir, আমি সময়, তারিখ বলতে পারি এবং Google, YouTube ও Calculator খুলতে পারি।";
+ }
 
-  else if(
-    t.includes("help") ||
-    t.includes("সাহায্য") ||
-    t.includes("কি করতে পারো")
-  ){
-    say("Sir, আমি সময়, তারিখ বলতে পারি এবং Google, YouTube ও Calculator খুলতে পারি।");
-  }
-
-  else if(
-    t.includes("thank") ||
-    t.includes("ধন্যবাদ")
-  ){
-    say("আপনাকে স্বাগতম Sir।");
-  }
-
-  else if(
-    t.includes("stop") ||
-    t.includes("বন্ধ করো")
-  ){
-    stopVoice();
-  }
-
-  else{
-    say("Sir, এই command এখনো আমার system-এ যোগ করা হয়নি। আরও প্রশ্নের জন্য ASK AI ব্যবহার করুন।");
-  }
+ return "Sir, এই প্রশ্নের উত্তর দেওয়ার জন্য আমার AI Brain এখনো সংযুক্ত নয়। ASK CHATGPT চাপলে ChatGPT খুলবে।";
 }
 
-function sendCommand(){
-  const value = inputEl.value.trim();
+function sendMessage(){
+ const value = input.value.trim();
+ if(!value) return;
 
-  if(!value){
-    say("Sir, কিছু লিখুন!");
-    return;
-  }
+ input.value = "";
+ addMessage(value,"user");
+ setStatus("PROCESSING...");
 
-  inputEl.value = "";
-  run(value);
+ const answer = handleCommand(value);
+ setTimeout(()=>{
+  reply(answer);
+ },300);
 }
 
-function stopVoice(){
-  if("speechSynthesis" in window){
-    window.speechSynthesis.cancel();
-  }
+document.getElementById("sendBtn").onclick = sendMessage;
 
-  if(recognition && listening){
-    recognition.stop();
-  }
-
-  listening = false;
-  setStatus("VOICE STOPPED");
-  responseEl.textContent = "Voice বন্ধ করা হয়েছে Sir।";
-}
-
-function startMic(){
-  const SpeechRecognition =
-    window.SpeechRecognition ||
-    window.webkitSpeechRecognition;
-
-  if(!SpeechRecognition){
-    setStatus("MIC NOT SUPPORTED");
-    say("Sir, এই browser-এ voice recognition support করছে না।");
-    return;
-  }
-
-  if(listening){
-    return;
-  }
-
-  recognition = new SpeechRecognition();
-  recognition.lang = "bn-IN";
-  recognition.continuous = false;
-  recognition.interimResults = false;
-
-  recognition.onstart = () => {
-    listening = true;
-    setStatus("LISTENING...");
-    responseEl.textContent = "Sir, বলুন। আমি শুনছি...";
-  };
-
-  recognition.onresult = (event) => {
-    const text = event.results[0][0].transcript;
-    inputEl.value = text;
-    run(text);
-  };
-
-  recognition.onerror = (event) => {
-    listening = false;
-    setStatus("MIC ERROR: " + event.error);
-    responseEl.textContent =
-      "Microphone সমস্যা হয়েছে। Chrome-এর microphone permission পরীক্ষা করুন।";
-  };
-
-  recognition.onend = () => {
-    listening = false;
-    if(statusEl.textContent === "LISTENING..."){
-      setStatus("READY");
-    }
-  };
-
-  try{
-    recognition.start();
-  }catch(error){
-    listening = false;
-    setStatus("MIC START ERROR");
-  }
-}
-
-document.getElementById("sendBtn")
-  .addEventListener("click", sendCommand);
-
-inputEl.addEventListener("keydown", (event)=>{
-  if(event.key === "Enter"){
-    sendCommand();
-  }
+input.addEventListener("keydown",e=>{
+ if(e.key === "Enter") sendMessage();
 });
 
-document.getElementById("micBtn")
-  .addEventListener("click", startMic);
+document.querySelectorAll("[data-command]").forEach(button=>{
+ button.onclick = ()=>{
+  input.value = button.dataset.command;
+  sendMessage();
+ };
+});
 
-document.getElementById("voiceBtn")
-  .addEventListener("click", ()=>{
-    voiceEnabled = !voiceEnabled;
+document.getElementById("voiceBtn").onclick = ()=>{
+ voiceEnabled = !voiceEnabled;
+ document.getElementById("voiceBtn").textContent =
+  voiceEnabled ? "🔊 VOICE ON" : "🔇 VOICE OFF";
 
-    document.getElementById("voiceBtn").textContent =
-      voiceEnabled ? "🔊 VOICE ON" : "🔇 VOICE OFF";
+ if(!voiceEnabled){
+  speechSynthesis.cancel();
+  setStatus("VOICE OFF");
+ }else{
+  reply("Voice চালু হয়েছে Sir।");
+ }
+};
 
-    if(!voiceEnabled){
-      window.speechSynthesis.cancel();
-      setStatus("VOICE OFF");
-      responseEl.textContent = "Voice বন্ধ আছে।";
-    }else{
-      say("Voice চালু হয়েছে Sir।");
-    }
-  });
+document.getElementById("stopBtn").onclick = ()=>{
+ if("speechSynthesis" in window) speechSynthesis.cancel();
+ if(recognition && listening) recognition.stop();
+ listening = false;
+ setStatus("STOPPED");
+};
 
-document.getElementById("stopBtn")
-  .addEventListener("click", stopVoice);
+document.getElementById("micBtn").onclick = ()=>{
+ const SpeechRecognition =
+  window.SpeechRecognition || window.webkitSpeechRecognition;
 
-document.getElementById("askAiBtn")
-  .addEventListener("click", ()=>{
-    window.open("https://chatgpt.com/", "_blank");
-  });
+ if(!SpeechRecognition){
+  reply("Sir, এই browser-এ voice recognition support করছে না।");
+  return;
+ }
+
+ if(listening) return;
+
+ recognition = new SpeechRecognition();
+ recognition.lang = "bn-IN";
+ recognition.continuous = false;
+ recognition.interimResults = false;
+
+ recognition.onstart = ()=>{
+  listening = true;
+  setStatus("LISTENING...");
+ };
+
+ recognition.onresult = event=>{
+  input.value = event.results[0][0].transcript;
+  sendMessage();
+ };
+
+ recognition.onerror = ()=>{
+  listening = false;
+  setStatus("MIC ERROR");
+ };
+
+ recognition.onend = ()=>{
+  listening = false;
+  if(status.textContent === "LISTENING..."){
+   setStatus("SYSTEM ONLINE");
+  }
+ };
+
+ try{
+  recognition.start();
+ }catch(error){
+  listening = false;
+  setStatus("MIC ERROR");
+ }
+};
+
+document.getElementById("clearBtn").onclick = ()=>{
+ chat.innerHTML = "";
+ addMessage("Chat পরিষ্কার হয়েছে Sir। নতুন command দিন।","bot");
+};
+
+document.getElementById("askAiBtn").onclick = ()=>{
+ window.open("https://chatgpt.com/","_blank");
+};
 
 if("speechSynthesis" in window){
-  window.speechSynthesis.getVoices();
+ speechSynthesis.getVoices();
 }
-
-setStatus("SYSTEM READY");
 </script>
-
 </body>
 </html>
