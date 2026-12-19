@@ -221,7 +221,12 @@ button:active {
   </div>
 
 </div>
-
+document
+  .getElementById("askAiBtn")
+  .addEventListener("click", function() {
+    window.open("https://chatgpt.com/", "_blank");
+    say("ChatGPT খুলছি Sir।");
+  });
 <script>
 
 "use strict";
