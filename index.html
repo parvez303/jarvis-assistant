@@ -221,12 +221,7 @@ button:active {
   </div>
 
 </div>
-  
-document
-  .getElementById("askAiBtn")
-  .addEventListener("click", function() {
-    window.location.href = "https://chatgpt.com/";
-  });<script>
+  <script>
 
 "use strict";
 
@@ -544,7 +539,9 @@ document
 
 setStatus("SYSTEM ONLINE");
 
-</script>
+document.getElementById("askAiBtn").addEventListener("click", function() {
+  window.location.href = "https://chatgpt.com/";
+});</script>
 
 </body>
 </html>
