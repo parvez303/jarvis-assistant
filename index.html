@@ -3,355 +3,262 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#030914">
-<title>JARVIS V2 - Smart Assistant</title>
-
+<title>JARVIS V3</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#030914;color:#dffaff;
- font-family:Arial,sans-serif;min-height:100vh;
-}
-.app{max-width:600px;margin:auto;padding:16px}
-header{text-align:center;padding:18px 0}
-h1{
- color:#00eaff;letter-spacing:5px;
- text-shadow:0 0 20px #00dfff;margin:8px;
-}
-.sub{font-size:11px;letter-spacing:3px;color:#75aaba}
-.orb{
- width:125px;height:125px;margin:22px auto;
- border-radius:50%;display:grid;place-items:center;
- background:radial-gradient(circle,#00eaff,#075078,#031321);
- border:3px solid #00dfff;
- box-shadow:0 0 25px #00dfff;
- animation:pulse 2s infinite;
-}
-.orb span{font-size:30px;font-weight:bold;color:white}
-@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 45px #00eaff}}
-.status{
- text-align:center;color:#00eaff;
- font-size:12px;letter-spacing:2px;margin:12px;
-}
-.panel{
- background:#071a2b;border:1px solid #075a75;
- border-radius:14px;padding:14px;margin:12px 0;
-}
-.chat{
- height:320px;overflow-y:auto;
- display:flex;flex-direction:column;gap:12px;
- padding:5px;
-}
-.message{
- max-width:85%;padding:12px;
- border-radius:12px;font-size:14px;line-height:1.5;
- overflow-wrap:anywhere;
-}
-.bot{
- align-self:flex-start;background:#0b354a;
- border:1px solid #087b9c;
-}
-.user{
- align-self:flex-end;background:#07546c;
- border:1px solid #00cfff;
-}
+body{margin:0;background:#030914;color:#dffaff;font-family:Arial,sans-serif}
+.app{max-width:600px;margin:auto;padding:15px}
+header{text-align:center;padding:20px 0}
+h1{letter-spacing:5px;color:#00eaff;text-shadow:0 0 20px #00dfff}
+.sub{font-size:11px;letter-spacing:3px;color:#7aaebe}
+.orb{width:115px;height:115px;border:3px solid #00dfff;border-radius:50%;margin:22px auto;display:grid;place-items:center;box-shadow:0 0 25px #00dfff;animation:pulse 2s infinite}
+.orb span{font-size:34px;color:#00eaff}
+@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 40px #00eaff}}
+.status{text-align:center;color:#00eaff;font-size:12px;letter-spacing:2px;margin:10px}
+.panel{background:#071a2b;border:1px solid #075a75;border-radius:14px;padding:14px;margin:12px 0}
+.chat{height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.message{max-width:88%;padding:11px;border-radius:11px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.bot{align-self:flex-start;background:#0b354a}
+.user{align-self:flex-end;background:#07546c}
 .sender{font-size:10px;color:#00eaff;margin-bottom:5px}
 .controls{display:flex;gap:8px;margin-top:10px}
-input{
- flex:1;min-width:0;background:#020d19;
- border:1px solid #087b9c;border-radius:9px;
- padding:13px;color:white;font-size:14px;outline:none;
-}
-button{
- background:#063b52;color:white;
- border:1px solid #00cfff;border-radius:9px;
- padding:12px;cursor:pointer;
-}
+input{flex:1;min-width:0;background:#020d19;border:1px solid #087b9c;border-radius:9px;padding:13px;color:white;font-size:14px}
+button{background:#063b52;color:white;border:1px solid #00cfff;border-radius:9px;padding:12px;cursor:pointer}
 .send{background:#087b9c}
-.tools{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:9px;
-}
-.tools button{font-size:13px}
-.danger{border-color:#ff647b;background:#401c2a}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.grid button{font-size:13px}
+.danger{background:#401c2a;border-color:#ff647b}
 .small{font-size:12px;color:#80aebb;line-height:1.8}
-footer{text-align:center;color:#476b7b;font-size:11px;padding:18px}
 </style>
 </head>
-
 <body>
 <div class="app">
-
 <header>
- <h1>J.A.R.V.I.S</h1>
- <div class="sub">PERSONAL SMART ASSISTANT V2</div>
- <div class="orb"><span>J</span></div>
- <div class="status" id="status">SYSTEM ONLINE</div>
+<h1>J.A.R.V.I.S</h1>
+<div class="sub">PERSONAL ASSISTANT V3</div>
+<div class="orb"><span>J</span></div>
+<div class="status" id="status">SYSTEM ONLINE</div>
 </header>
 
 <div class="panel">
- <div class="chat" id="chat">
-  <div class="message bot">
-   <div class="sender">JARVIS</div>
-   Hello Sir! আমি JARVIS। আপনার command দিন।
-  </div>
- </div>
-
- <div class="controls">
-  <input id="messageInput" placeholder="Sir, কিছু লিখুন...">
-  <button class="send" id="sendBtn">SEND</button>
- </div>
-
- <div class="controls">
-  <button id="micBtn" style="flex:1">🎤 MIC</button>
-  <button id="voiceBtn" style="flex:1">🔊 VOICE ON</button>
-  <button id="stopBtn" class="danger">STOP</button>
- </div>
+<div class="chat" id="chat"></div>
+<div class="controls">
+<input id="message" placeholder="Sir, command দিন...">
+<button class="send" id="send">SEND</button>
+</div>
+<div class="controls">
+<button id="mic" style="flex:1">🎤 MIC</button>
+<button id="voice" style="flex:1">🔊 VOICE ON</button>
+<button id="stop" class="danger">STOP</button>
+</div>
 </div>
 
 <div class="panel">
- <h3 style="color:#00eaff;font-size:14px">QUICK COMMANDS</h3>
- <div class="tools">
-  <button data-command="সময় কত">🕒 Time</button>
-  <button data-command="আজ কত তারিখ">📅 Date</button>
-  <button data-command="Google খোলো">🌐 Google</button>
-  <button data-command="YouTube খোলো">▶ YouTube</button>
-  <button data-command="Calculator খোলো">🧮 Calculator</button>
-  <button data-command="তুমি কে">🤖 About JARVIS</button>
- </div>
+<h3 style="color:#00eaff">QUICK COMMANDS</h3>
+<div class="grid">
+<button data-c="হ্যালো">👋 Hello</button>
+<button data-c="সময় কত">🕒 Time</button>
+<button data-c="আজ কত তারিখ">📅 Date</button>
+<button data-c="Google খোলো">🌐 Google</button>
+<button data-c="YouTube খোলো">▶ YouTube</button>
+<button data-c="আমার পরিচয়">👤 My Profile</button>
+</div>
 </div>
 
 <div class="panel">
- <h3 style="color:#00eaff;font-size:14px">SYSTEM</h3>
- <div class="tools">
-  <button id="askAiBtn">ASK CHATGPT</button>
-  <button id="clearBtn" class="danger">CLEAR CHAT</button>
- </div>
- <p class="small">
-  Version: 2.0<br>
-  Mode: Local Command Assistant<br>
-  AI Brain: Not Connected
- </p>
+<h3 style="color:#00eaff">MEMORY SETTINGS</h3>
+<input id="name" placeholder="আপনার পছন্দের নাম লিখুন">
+<div class="controls">
+<button id="save">SAVE NAME</button>
+<button id="clear" class="danger">CLEAR CHAT</button>
+</div>
+<p class="small">নাম ও chat এই browser-এর local storage-এ থাকবে।</p>
 </div>
 
-<footer>JARVIS V2 • MOBILE ASSISTANT</footer>
+<div class="panel">
+<h3 style="color:#00eaff">SYSTEM INFORMATION</h3>
+<div class="small">
+Version: 3.0<br>
+AI Brain: Local command engine<br>
+Internet AI: Not connected<br>
+Backend: Not required
+</div>
+</div>
 </div>
 
 <script>
 "use strict";
 
-const chat = document.getElementById("chat");
-const input = document.getElementById("messageInput");
-const status = document.getElementById("status");
+const chat=document.getElementById("chat");
+const input=document.getElementById("message");
+const status=document.getElementById("status");
 
-let voiceEnabled = true;
-let recognition = null;
-let listening = false;
+let voiceOn=true;
+let recognition=null;
+let listening=false;
+let userName=localStorage.getItem("jarvis_name")||"Sir";
 
-function setStatus(value){
- status.textContent = value;
-}
+document.getElementById("name").value=userName;
 
-function addMessage(text,type){
- const box = document.createElement("div");
- box.className = "message " + type;
+function setStatus(t){status.textContent=t;}
 
- const sender = document.createElement("div");
- sender.className = "sender";
- sender.textContent = type === "user" ? "SIR" : "JARVIS";
-
- const content = document.createElement("div");
- content.textContent = text;
-
- box.appendChild(sender);
- box.appendChild(content);
+function addMessage(text,type,save=true){
+ const box=document.createElement("div");
+ box.className="message "+type;
+ const sender=document.createElement("div");
+ sender.className="sender";
+ sender.textContent=type==="user"?"SIR":"JARVIS";
+ const body=document.createElement("div");
+ body.textContent=text;
+ box.append(sender,body);
  chat.appendChild(box);
- chat.scrollTop = chat.scrollHeight;
+ chat.scrollTop=chat.scrollHeight;
+ if(save){
+  const history=JSON.parse(localStorage.getItem("jarvis_chat")||"[]");
+  history.push({text,type});
+  localStorage.setItem("jarvis_chat",JSON.stringify(history.slice(-60)));
+ }
 }
 
-function speak(text){
- if(!voiceEnabled || !("speechSynthesis" in window)) return;
-
- window.speechSynthesis.cancel();
-
- const speech = new SpeechSynthesisUtterance(text);
- speech.lang = "bn-IN";
- speech.rate = 0.92;
-
- const voices = speechSynthesis.getVoices();
- const voice = voices.find(v =>
-  v.lang.toLowerCase().startsWith("bn")
- );
-
- if(voice) speech.voice = voice;
-
- speech.onstart = ()=>setStatus("SPEAKING...");
- speech.onend = ()=>setStatus("SYSTEM ONLINE");
-
- speechSynthesis.speak(speech);
-}
-
-function reply(text){
+function say(text){
  addMessage(text,"bot");
- speak(text);
+ if(!voiceOn)return;
+ if(!("speechSynthesis" in window))return;
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang="bn-IN";
+ u.rate=.92;
+ const v=speechSynthesis.getVoices().find(x=>x.lang.toLowerCase().startsWith("bn"));
+ if(v)u.voice=v;
+ u.onstart=()=>setStatus("SPEAKING...");
+ u.onend=()=>setStatus("SYSTEM ONLINE");
+ speechSynthesis.speak(u);
 }
 
-function handleCommand(command){
- const t = command.toLowerCase();
-
- if(t.includes("হ্যালো") || t.includes("hello")){
-  return "Hello Sir! আপনাকে স্বাগতম। কীভাবে সাহায্য করব?";
- }
-
- if(t.includes("তুমি কে") || t.includes("who are you")){
-  return "Sir, আমি JARVIS V2। আমি একটি browser-based personal assistant।";
- }
-
- if(t.includes("সময়") || t.includes("time")){
-  return "Sir, এখন সময় " +
-   new Date().toLocaleTimeString("bn-IN",{
-    hour:"numeric",minute:"2-digit"
-   });
- }
-
- if(t.includes("তারিখ") || t.includes("date")){
-  return "আজ " +
-   new Date().toLocaleDateString("bn-IN",{
-    weekday:"long",day:"numeric",month:"long",year:"numeric"
-   });
- }
-
- if(t.includes("google") || t.includes("গুগল")){
-  setTimeout(()=>location.href="https://www.google.com",500);
-  return "Sir, Google খুলছি।";
- }
-
- if(t.includes("youtube") || t.includes("ইউটিউব")){
-  setTimeout(()=>location.href="https://www.youtube.com",500);
-  return "Sir, YouTube খুলছি।";
- }
-
- if(t.includes("calculator") || t.includes("ক্যালকুলেটর")){
-  setTimeout(()=>location.href="https://www.google.com/search?q=calculator",500);
-  return "Sir, Calculator খুলছি।";
- }
-
- if(t.includes("ধন্যবাদ") || t.includes("thank")){
-  return "আপনাকে স্বাগতম Sir।";
- }
-
- if(t.includes("help") || t.includes("সাহায্য")){
-  return "Sir, আমি সময়, তারিখ বলতে পারি এবং Google, YouTube ও Calculator খুলতে পারি।";
- }
-
- return "Sir, এই প্রশ্নের উত্তর দেওয়ার জন্য আমার AI Brain এখনো সংযুক্ত নয়। ASK CHATGPT চাপলে ChatGPT খুলবে।";
+function normalise(t){
+ return t.toLowerCase().trim();
 }
 
-function sendMessage(){
- const value = input.value.trim();
- if(!value) return;
+function calculate(t){
+ const cleaned=t.replace(/হিসাব|কত|calculate|calculator|যোগ|বিয়োগ|গুণ|ভাগ/gi,"")
+ .replace(/যোগ/gi,"+").replace(/বিয়োগ/gi,"-")
+ .replace(/গুণ/gi,"*").replace(/ভাগ/gi,"/");
+ if(!/^[0-9+\-*/().%\s]+$/.test(cleaned))return null;
+ try{
+  const result=Function('"use strict";return ('+cleaned+')')();
+  if(typeof result==="number"&&Number.isFinite(result))
+   return "হিসাবের উত্তর: "+result;
+ }catch(e){}
+ return null;
+}
 
- input.value = "";
+function respond(command){
+ const t=normalise(command);
+
+ if(t.includes("হ্যালো")||t.includes("hello"))
+  return "Hello "+userName+"! JARVIS V3 প্রস্তুত।";
+
+ if(t.includes("তুমি কে")||t.includes("who are you"))
+  return "আমি JARVIS V3, আপনার local browser assistant।";
+
+ if(t.includes("সময়")||t.includes("time"))
+  return "এখন সময় "+new Date().toLocaleTimeString("bn-IN",{hour:"numeric",minute:"2-digit"});
+
+ if(t.includes("তারিখ")||t.includes("date"))
+  return "আজ "+new Date().toLocaleDateString("bn-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+
+ if(t.includes("আমার পরিচয়")||t.includes("my profile"))
+  return "আপনার সংরক্ষিত নাম: "+userName;
+
+ if(t.includes("তোমার নাম")||t.includes("your name"))
+  return "আমার নাম JARVIS V3।";
+
+ if(t.includes("google")||t.includes("গুগল")){
+  setTimeout(()=>location.href="https://www.google.com",700);
+  return "Google খুলছি Sir।";
+ }
+
+ if(t.includes("youtube")||t.includes("ইউটিউব")){
+  setTimeout(()=>location.href="https://www.youtube.com",700);
+  return "YouTube খুলছি Sir।";
+ }
+
+ if(t.includes("সাহায্য")||t.includes("help"))
+  return "আমি সময়, তারিখ, সাধারণ গণিত, পরিচয় এবং website খোলার command বুঝতে পারি।";
+
+ const result=calculate(t);
+ if(result!==null)return result;
+
+ return "এই command আমার local system-এ নেই Sir। চাইলে Google-এ খুঁজে দিতে পারি।";
+}
+
+function send(){
+ const value=input.value.trim();
+ if(!value)return;
+ input.value="";
  addMessage(value,"user");
  setStatus("PROCESSING...");
-
- const answer = handleCommand(value);
- setTimeout(()=>{
-  reply(answer);
- },300);
+ const answer=respond(value);
+ setTimeout(()=>say(answer),250);
 }
 
-document.getElementById("sendBtn").onclick = sendMessage;
+document.getElementById("send").onclick=send;
+input.addEventListener("keydown",e=>{if(e.key==="Enter")send();});
 
-input.addEventListener("keydown",e=>{
- if(e.key === "Enter") sendMessage();
+document.querySelectorAll("[data-c]").forEach(b=>{
+ b.onclick=()=>{input.value=b.dataset.c;send();};
 });
 
-document.querySelectorAll("[data-command]").forEach(button=>{
- button.onclick = ()=>{
-  input.value = button.dataset.command;
-  sendMessage();
- };
-});
-
-document.getElementById("voiceBtn").onclick = ()=>{
- voiceEnabled = !voiceEnabled;
- document.getElementById("voiceBtn").textContent =
-  voiceEnabled ? "🔊 VOICE ON" : "🔇 VOICE OFF";
-
- if(!voiceEnabled){
-  speechSynthesis.cancel();
-  setStatus("VOICE OFF");
- }else{
-  reply("Voice চালু হয়েছে Sir।");
- }
+document.getElementById("save").onclick=()=>{
+ const value=document.getElementById("name").value.trim();
+ if(!value){say("Sir, একটি নাম লিখুন।");return;}
+ userName=value;
+ localStorage.setItem("jarvis_name",userName);
+ say("নাম সংরক্ষণ করা হয়েছে।");
 };
 
-document.getElementById("stopBtn").onclick = ()=>{
- if("speechSynthesis" in window) speechSynthesis.cancel();
- if(recognition && listening) recognition.stop();
- listening = false;
+document.getElementById("clear").onclick=()=>{
+ localStorage.removeItem("jarvis_chat");
+ chat.innerHTML="";
+ say("Chat পরিষ্কার হয়েছে Sir।");
+};
+
+document.getElementById("voice").onclick=()=>{
+ voiceOn=!voiceOn;
+ document.getElementById("voice").textContent=voiceOn?"🔊 VOICE ON":"🔇 VOICE OFF";
+ if(!voiceOn){speechSynthesis.cancel();setStatus("VOICE OFF");}
+ else say("Voice চালু হয়েছে।");
+};
+
+document.getElementById("stop").onclick=()=>{
+ if("speechSynthesis" in window)speechSynthesis.cancel();
+ if(recognition&&listening)recognition.stop();
+ listening=false;
  setStatus("STOPPED");
 };
 
-document.getElementById("micBtn").onclick = ()=>{
- const SpeechRecognition =
-  window.SpeechRecognition || window.webkitSpeechRecognition;
-
- if(!SpeechRecognition){
-  reply("Sir, এই browser-এ voice recognition support করছে না।");
-  return;
- }
-
- if(listening) return;
-
- recognition = new SpeechRecognition();
- recognition.lang = "bn-IN";
- recognition.continuous = false;
- recognition.interimResults = false;
-
- recognition.onstart = ()=>{
-  listening = true;
-  setStatus("LISTENING...");
- };
-
- recognition.onresult = event=>{
-  input.value = event.results[0][0].transcript;
-  sendMessage();
- };
-
- recognition.onerror = ()=>{
-  listening = false;
-  setStatus("MIC ERROR");
- };
-
- recognition.onend = ()=>{
-  listening = false;
-  if(status.textContent === "LISTENING..."){
-   setStatus("SYSTEM ONLINE");
-  }
- };
-
- try{
-  recognition.start();
- }catch(error){
-  listening = false;
-  setStatus("MIC ERROR");
- }
+document.getElementById("mic").onclick=()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){say("এই browser-এ voice recognition পাওয়া যাচ্ছে না।");return;}
+ if(listening)return;
+ recognition=new SR();
+ recognition.lang="bn-IN";
+ recognition.continuous=false;
+ recognition.interimResults=false;
+ recognition.onstart=()=>{listening=true;setStatus("LISTENING...");};
+ recognition.onresult=e=>{input.value=e.results[0][0].transcript;send();};
+ recognition.onerror=()=>{listening=false;setStatus("MIC ERROR");};
+ recognition.onend=()=>{listening=false;if(status.textContent==="LISTENING...")setStatus("SYSTEM ONLINE");};
+ try{recognition.start();}catch(e){listening=false;setStatus("MIC ERROR");}
 };
 
-document.getElementById("clearBtn").onclick = ()=>{
- chat.innerHTML = "";
- addMessage("Chat পরিষ্কার হয়েছে Sir। নতুন command দিন।","bot");
-};
+const saved=JSON.parse(localStorage.getItem("jarvis_chat")||"[]");
+saved.forEach(item=>addMessage(item.text,item.type,false));
 
-document.getElementById("askAiBtn").onclick = ()=>{
- window.open("https://chatgpt.com/","_blank");
-};
-
-if("speechSynthesis" in window){
- speechSynthesis.getVoices();
+if(!saved.length){
+ addMessage("Hello "+userName+"! আমি JARVIS V3। আপনার command দিন।","bot");
 }
 </script>
 </body>
