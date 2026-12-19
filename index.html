@@ -122,7 +122,26 @@ function run(t) {
 }
 
 }
-function sendCommand(){let el=document.getElementById('cmd');run(el.value);el.value=''}
+
+function sendCommand() {
+  const el = document.getElementById('cmd');
+
+  if (!el) {
+    alert('Command input not found!');
+    return;
+  }
+
+  const value = el.value.trim();
+
+  if (!value) {
+    alert('Sir, কিছু লিখুন!');
+    return;
+  }
+
+  run(value);
+  el.value = '';
+}
+
 document.getElementById('cmd').addEventListener('keydown',e=>{if(e.key==='Enter')sendCommand()});
 function listen(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
