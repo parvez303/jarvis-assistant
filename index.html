@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JARVIS AI Assistant</title>
+<meta name="theme-color" content="#020b18">
+<title>JARVIS - Personal AI Assistant</title>
 
 <style>
 * {
@@ -14,7 +15,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(circle, #10334a, #020711 75%);
+  background: radial-gradient(circle, #123c55, #020711 75%);
   color: #00eaff;
   font-family: Arial, sans-serif;
   display: flex;
@@ -25,56 +26,71 @@ body {
 
 .app {
   width: 100%;
-  max-width: 450px;
-  background: rgba(0,15,30,.95);
-  border: 1px solid #00eaff;
+  max-width: 460px;
+  padding: 25px 20px;
+  background: rgba(0, 15, 30, .96);
+  border: 1px solid #00dfff;
   border-radius: 22px;
-  padding: 25px 18px;
   text-align: center;
-  box-shadow: 0 0 25px #007c91;
+  box-shadow: 0 0 30px #006b89;
 }
 
 h1 {
-  letter-spacing: 7px;
+  font-size: 34px;
+  letter-spacing: 8px;
   text-shadow: 0 0 15px #00eaff;
+  margin: 10px 0;
+}
+
+.subtitle {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #8bd9e9;
 }
 
 .core {
   width: 145px;
   height: 145px;
+  margin: 30px auto;
   border: 3px solid #00eaff;
   border-radius: 50%;
-  margin: 25px auto;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 55px;
-  box-shadow: 0 0 25px #00eaff;
+  box-shadow: 0 0 25px #00eaff,
+              inset 0 0 20px #007c91;
   animation: pulse 2s infinite;
 }
 
 @keyframes pulse {
   50% {
-    box-shadow: 0 0 45px #00eaff;
+    box-shadow: 0 0 45px #00eaff,
+                inset 0 0 30px #007c91;
   }
 }
 
 #status {
   font-size: 13px;
   letter-spacing: 2px;
-  margin: 15px;
+  margin: 15px 0;
+  color: #8df8ff;
 }
 
-#response {
-  min-height: 55px;
+.response-box {
+  min-height: 75px;
+  padding: 14px;
+  margin: 20px 0;
+  background: #061725;
+  border: 1px solid #07516a;
+  border-radius: 12px;
   color: white;
   line-height: 1.7;
-  margin: 20px 0;
 }
 
 input {
   width: 100%;
-  padding: 14px;
+  padding: 15px;
   border: 1px solid #00eaff;
   border-radius: 10px;
   background: #061725;
@@ -83,9 +99,13 @@ input {
   outline: none;
 }
 
+input::placeholder {
+  color: #8aaab5;
+}
+
 button {
   width: 100%;
-  padding: 13px;
+  padding: 14px;
   margin-top: 12px;
   border: none;
   border-radius: 10px;
@@ -100,20 +120,42 @@ button:active {
   transform: scale(.97);
 }
 
-#history {
+.mic-button {
+  background: #087b9b;
+  color: white;
+}
+
+.stop-button {
+  background: #a52b3c;
+  color: white;
+}
+
+.history {
   text-align: left;
-  color: #b5eaf2;
+  margin-top: 22px;
+  color: #b8eaf2;
   font-size: 13px;
-  margin-top: 20px;
-  max-height: 130px;
+}
+
+#historyList {
+  max-height: 120px;
   overflow-y: auto;
+  padding-left: 18px;
+  line-height: 1.8;
 }
 
 .help {
-  font-size: 12px;
-  color: #8db9c5;
-  line-height: 1.8;
   margin-top: 20px;
+  color: #8db9c5;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.footer {
+  margin-top: 20px;
+  color: #527b89;
+  font-size: 10px;
+  letter-spacing: 2px;
 }
 </style>
 </head>
@@ -122,58 +164,93 @@ button:active {
 
 <div class="app">
 
-<h1>JARVIS</h1>
+  <h1>JARVIS</h1>
 
-<div class="core">◉</div>
+  <div class="subtitle">
+    PERSONAL ASSISTANT SYSTEM
+  </div>
 
-<div id="status">SYSTEM READY</div>
+  <div class="core">◉</div>
 
-<div id="response">
-নমস্কার Sir! আমি JARVIS। আপনার নির্দেশের অপেক্ষায় আছি।
-</div>
+  <div id="status">SYSTEM ONLINE</div>
 
-<input
-id="cmd"
-type="text"
-placeholder="বাংলায় কমান্ড লিখুন..."
-autocomplete="off"
->
+  <div class="response-box" id="response">
+    নমস্কার Sir! আমি JARVIS।
+    আপনার নির্দেশের অপেক্ষায় আছি।
+  </div>
 
-<button id="sendBtn">SEND COMMAND</button>
+  <input
+    id="cmd"
+    type="text"
+    placeholder="আপনার কমান্ড লিখুন..."
+    autocomplete="off"
+  >
 
-<button id="micBtn">🎤 START LISTENING</button>
+  <button id="sendBtn">
+    SEND COMMAND
+  </button>
 
-<button id="voiceBtn">🔊 TEST VOICE</button>
+  <button class="mic-button" id="micBtn">
+    🎤 START LISTENING
+  </button>
 
-<div id="history">
-<strong>COMMAND HISTORY</strong>
-</div>
+  <button id="voiceBtn">
+    🔊 TEST VOICE
+  </button>
 
-<div class="help">
-বলুন: হ্যালো, সময়, তারিখ, গুগল, ইউটিউব, সাহায্য।
-</div>
+  <button class="stop-button" id="stopBtn">
+    STOP VOICE
+  </button>
+
+  <div class="history">
+    <strong>COMMAND HISTORY</strong>
+    <ol id="historyList"></ol>
+  </div>
+
+  <div class="help">
+    উদাহরণ কমান্ড:<br>
+    হ্যালো · তোমার নাম কি · সময় · তারিখ<br>
+    গুগল · ইউটিউব · ক্যালকুলেটর · সাহায্য
+  </div>
+
+  <div class="footer">
+    JARVIS SYSTEM VERSION 1.0
+  </div>
 
 </div>
 
 <script>
 
+"use strict";
+
 const statusEl = document.getElementById("status");
-const response = document.getElementById("response");
-const input = document.getElementById("cmd");
-const historyBox = document.getElementById("history");
+const responseEl = document.getElementById("response");
+const inputEl = document.getElementById("cmd");
+const historyEl = document.getElementById("historyList");
+
+let recognition = null;
+let listening = false;
+
+function setStatus(message) {
+  statusEl.textContent = message;
+}
 
 function addHistory(command) {
-  const item = document.createElement("p");
-  item.textContent = "➤ " + command;
-  historyBox.appendChild(item);
+  const item = document.createElement("li");
+  item.textContent = command;
+  historyEl.prepend(item);
+
+  while (historyEl.children.length > 10) {
+    historyEl.removeChild(historyEl.lastChild);
+  }
 }
 
 function say(message) {
 
-  response.textContent = message;
+  responseEl.textContent = message;
 
   if (!("speechSynthesis" in window)) {
-    statusEl.textContent = "VOICE NOT SUPPORTED";
+    setStatus("VOICE NOT SUPPORTED");
     return;
   }
 
@@ -187,33 +264,53 @@ function say(message) {
   speech.volume = 1;
 
   speech.onstart = function() {
-    statusEl.textContent = "SPEAKING...";
+    setStatus("SPEAKING...");
   };
 
   speech.onend = function() {
-    statusEl.textContent = "SYSTEM READY";
+    if (!listening) {
+      setStatus("SYSTEM ONLINE");
+    }
   };
 
   speech.onerror = function() {
-    statusEl.textContent = "VOICE ERROR";
+    setStatus("VOICE ERROR");
   };
 
   window.speechSynthesis.speak(speech);
+}
+
+function openWebsite(url, message) {
+  say(message);
+
+  const newWindow = window.open(url, "_blank");
+
+  if (!newWindow) {
+    responseEl.textContent =
+      message + " পপ-আপ বন্ধ থাকলে নিচের লিঙ্কে চাপুন: " + url;
+  }
 }
 
 function run(command) {
 
   const q = command.trim().toLowerCase();
 
-  let answer = "";
+  if (!q) {
+    say("Sir, একটি কমান্ড দিন।");
+    return;
+  }
 
   addHistory(command);
 
+  let answer = "";
+
   if (
     q.includes("হ্যালো") ||
-    q.includes("hello")
+    q.includes("hello") ||
+    q.includes("নমস্কার")
   ) {
-    answer = "নমস্কার Sir! আমি JARVIS। কীভাবে সাহায্য করতে পারি?";
+    answer =
+      "নমস্কার Sir! আমি JARVIS। কীভাবে সাহায্য করতে পারি?";
   }
 
   else if (
@@ -225,7 +322,8 @@ function run(command) {
 
   else if (
     q.includes("সময়") ||
-    q.includes("কটা বাজে")
+    q.includes("কটা বাজে") ||
+    q.includes("time")
   ) {
     answer = "এখন সময় " +
       new Date().toLocaleTimeString("bn-IN");
@@ -233,7 +331,8 @@ function run(command) {
 
   else if (
     q.includes("তারিখ") ||
-    q.includes("আজ কত")
+    q.includes("আজ কত") ||
+    q.includes("date")
   ) {
     answer = "আজকের তারিখ " +
       new Date().toLocaleDateString("bn-IN");
@@ -243,8 +342,10 @@ function run(command) {
     q.includes("ইউটিউব") ||
     q.includes("youtube")
   ) {
-    say("YouTube খুলছি Sir।");
-    window.open("https://www.youtube.com", "_blank");
+    openWebsite(
+      "https://www.youtube.com",
+      "YouTube খুলছি Sir।"
+    );
     return;
   }
 
@@ -252,16 +353,20 @@ function run(command) {
     q.includes("গুগল") ||
     q.includes("google")
   ) {
-    say("Google খুলছি Sir।");
-    window.open("https://www.google.com", "_blank");
+    openWebsite(
+      "https://www.google.com",
+      "Google খুলছি Sir।"
+    );
     return;
   }
 
-  else if (q.includes("ক্যালকুলেটর")) {
-    say("ক্যালকুলেটর খুলছি Sir।");
-    window.open(
+  else if (
+    q.includes("ক্যালকুলেটর") ||
+    q.includes("calculator")
+  ) {
+    openWebsite(
       "https://www.google.com/search?q=calculator",
-      "_blank"
+      "ক্যালকুলেটর খুলছি Sir।"
     );
     return;
   }
@@ -271,7 +376,22 @@ function run(command) {
     q.includes("help")
   ) {
     answer =
-      "Sir, আপনি হ্যালো, সময়, তারিখ, গুগল অথবা ইউটিউব বলতে পারেন।";
+      "Sir, আপনি হ্যালো, সময়, তারিখ, গুগল, ইউটিউব অথবা ক্যালকুলেটর বলতে পারেন।";
+  }
+
+  else if (
+    q.includes("ধন্যবাদ") ||
+    q.includes("thank you")
+  ) {
+    answer = "আপনাকে স্বাগতম Sir!";
+  }
+
+  else if (
+    q.includes("বন্ধ") ||
+    q.includes("stop")
+  ) {
+    window.speechSynthesis.cancel();
+    answer = "ঠিক আছে Sir।";
   }
 
   else {
@@ -284,7 +404,7 @@ function run(command) {
 
 function sendCommand() {
 
-  const command = input.value.trim();
+  const command = inputEl.value.trim();
 
   if (!command) {
     say("Sir, আগে একটি কমান্ড লিখুন।");
@@ -292,15 +412,14 @@ function sendCommand() {
   }
 
   run(command);
-
-  input.value = "";
+  inputEl.value = "";
 }
 
 document
   .getElementById("sendBtn")
   .addEventListener("click", sendCommand);
 
-input.addEventListener("keydown", function(event) {
+inputEl.addEventListener("keydown", function(event) {
 
   if (event.key === "Enter") {
     sendCommand();
@@ -312,7 +431,18 @@ document
   .getElementById("voiceBtn")
   .addEventListener("click", function() {
 
-    say("নমস্কার Sir! JARVIS ভয়েস সিস্টেম কাজ করছে।");
+    say(
+      "নমস্কার Sir! JARVIS ভয়েস সিস্টেম পরীক্ষা করা হচ্ছে।"
+    );
+
+  });
+
+document
+  .getElementById("stopBtn")
+  .addEventListener("click", function() {
+
+    window.speechSynthesis.cancel();
+    setStatus("VOICE STOPPED");
 
   });
 
@@ -324,20 +454,30 @@ function listen() {
 
   if (!SpeechRecognition) {
 
-    say("Sir, আপনার ব্রাউজারে Voice Recognition সাপোর্ট করছে না।");
+    say(
+      "Sir, আপনার ব্রাউজারে ভয়েস রিকগনিশন সাপোর্ট করছে না।"
+    );
 
     return;
   }
 
-  const recognition = new SpeechRecognition();
+  if (listening) {
+    return;
+  }
+
+  recognition = new SpeechRecognition();
 
   recognition.lang = "bn-IN";
   recognition.continuous = false;
   recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
 
   recognition.onstart = function() {
 
-    statusEl.textContent = "LISTENING...";
+    listening = true;
+    setStatus("LISTENING...");
+    document.getElementById("micBtn").textContent =
+      "🎤 LISTENING...";
 
   };
 
@@ -346,7 +486,7 @@ function listen() {
     const spokenText =
       event.results[0][0].transcript;
 
-    input.value = spokenText;
+    inputEl.value = spokenText;
 
     run(spokenText);
 
@@ -354,26 +494,48 @@ function listen() {
 
   recognition.onerror = function(event) {
 
-    statusEl.textContent =
-      "MIC ERROR: " + event.error;
+    listening = false;
+
+    setStatus("MIC ERROR: " + event.error);
+
+    document.getElementById("micBtn").textContent =
+      "🎤 START LISTENING";
 
   };
 
   recognition.onend = function() {
 
-    if (statusEl.textContent === "LISTENING...") {
-      statusEl.textContent = "SYSTEM READY";
+    listening = false;
+
+    document.getElementById("micBtn").textContent =
+      "🎤 START LISTENING";
+
+    if (
+      statusEl.textContent === "LISTENING..."
+    ) {
+      setStatus("SYSTEM ONLINE");
     }
 
   };
 
-  recognition.start();
+  try {
+
+    recognition.start();
+
+  } catch (error) {
+
+    listening = false;
+    setStatus("MIC START ERROR");
+
+  }
 
 }
 
 document
   .getElementById("micBtn")
   .addEventListener("click", listen);
+
+setStatus("SYSTEM ONLINE");
 
 </script>
 
