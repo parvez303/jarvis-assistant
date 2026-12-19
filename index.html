@@ -38,7 +38,51 @@ button{border:1px solid #31cfff;background:#087da3;color:white;border-radius:14p
 <div class="note">এটি একটি প্রাথমিক অফলাইন ডেমো। সাধারণ কমান্ড ও ফোনের Text-to-Speech ব্যবহার করে। পূর্ণ AI কথোপকথনের জন্য পরে নিরাপদ AI সংযোগ যোগ করতে হবে।</div>
 <script>
 const response=document.getElementById('response'), statusEl=document.getElementById('status');
-function say(t){response.textContent=t; if('speechSynthesis' in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='bn-IN';speechSynthesis.speak(u)}}
+
+function say(t) {
+  response.textContent = t;
+
+  if (!('speechSynthesis' in window)) {
+    statusEl.textContent = 'VOICE NOT SUPPORTED';
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const speakNow = () => {
+    const u = new SpeechSynthesisUtterance(t);
+
+    u.lang = 'bn-IN';
+    u.rate = 0.9;
+    u.pitch = 1;
+    u.volume = 1;
+
+    const voices = window.speechSynthesis.getVoices();
+
+    const voice =
+      voices.find(v => v.lang.toLowerCase() === 'bn-in') ||
+      voices.find(v => v.lang.toLowerCase().startsWith('bn'));
+
+    if (voice) u.voice = voice;
+
+    u.onstart = () => {
+      statusEl.textContent = 'SPEAKING...';
+    };
+
+    u.onend = () => {
+      statusEl.textContent = 'READY';
+    };
+
+    u.onerror = () => {
+      statusEl.textContent = 'VOICE ERROR';
+    };
+
+    window.speechSynthesis.speak(u);
+  };
+
+  speakNow();
+}
+
 
 function run(t) {
   const q = t.trim().toLowerCase();
